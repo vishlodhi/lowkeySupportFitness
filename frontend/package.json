@@ -4,7 +4,7 @@
   "version": "1.0.0",
   "type": "module",
   "scripts": {
-    "dev": "concurrently -n BACKEND,FRONTEND,ADMIN -c yellow,green,cyan \"npm --prefix ../backend start\" \"vite\" \"npm --prefix ../admin run dev\"",
+    "dev": "concurrently -n BACKEND,FRONTEND,ADMIN -c yellow,green,cyan \"npm --prefix ../backend run dev\" \"vite\" \"npm --prefix ../admin run dev\"",
     "dev:frontend": "vite",
     "build": "vite build",
     "lint": "eslint .",

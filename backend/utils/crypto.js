@@ -1,6 +1,21 @@
 import crypto from 'node:crypto';
+import { ENV } from '../config/env.js';
 
-const TOKEN_SECRET = process.env.JWT_SECRET || 'lowkey-support-fitness-dev-secret-2026';
+export function hashPassword(password, salt = crypto.randomBytes(16).toString('hex')) {
+  const hash = crypto.pbkdf2Sync(password, salt, 10000, 64, 'sha512').toString('hex');
+  return `${salt}:${hash}`;
+}
+
+export function verifyPassword(password, stored) {
+  const [salt, originalHash] = String(stored || '').split(':');
+  if (!salt || !originalHash) return false;
+  const hash = crypto.pbkdf2Sync(password, salt, 10000, 64, 'sha512').toString('hex');
+  return crypto.timingSafeEqual(Buffer.from(hash, 'hex'), Buffer.from(originalHash, 'hex'));
+}
+
+export function generateId(prefix) {
+  return `${prefix}_${crypto.randomBytes(4).toString('hex')}`;
+}
 
 function toBase64Url(input) {
   return Buffer.from(input)
@@ -24,7 +39,7 @@ export function signToken(payload, expiresInSec = 60 * 60 * 24 * 7) {
     }),
   );
   const signature = crypto
-    .createHmac('sha256', TOKEN_SECRET)
+    .createHmac('sha256', ENV.JWT_SECRET)
     .update(`${header}.${body}`)
     .digest('base64')
     .replace(/=/g, '')
@@ -41,7 +56,7 @@ export function verifyToken(token) {
 
   const [header, body, signature] = parts;
   const expected = crypto
-    .createHmac('sha256', TOKEN_SECRET)
+    .createHmac('sha256', ENV.JWT_SECRET)
     .update(`${header}.${body}`)
     .digest('base64')
     .replace(/=/g, '')

@@ -212,6 +212,18 @@
       "status": "active",
       "goal": "Strength training beginner coaching",
       "joinedAt": "2026-12-07"
+    },
+    {
+      "id": "mem_32e6dbac",
+      "name": "Karan Singh",
+      "email": "karan@gmail.com",
+      "phone": "78448078557",
+      "planId": "plan_foundation",
+      "planName": "Foundation",
+      "billingCycle": "monthly",
+      "status": "active",
+      "goal": "Fat Loss",
+      "joinedAt": "2026-12-07"
     }
   ],
   "inquiries": [
@@ -236,6 +248,28 @@
       "goal": "Strength training beginner coaching",
       "status": "converted",
       "createdAt": "2026-12-05T17:40:00.000Z"
+    },
+    {
+      "id": "inq_67fabb32",
+      "name": "Vishu Rajpoot",
+      "email": "vishu@gmail.com",
+      "phone": "9811887580",
+      "interest": "7-Day Free Trial",
+      "preferredSlot": "Morning (6:00 AM – 9:00 AM)",
+      "goal": "Fat Loss",
+      "status": "new",
+      "createdAt": "2026-12-07T16:20:49.858Z"
+    },
+    {
+      "id": "inq_81a4b4d6",
+      "name": "Karan Singh",
+      "email": "karan@gmail.com",
+      "phone": "9811887580",
+      "interest": "7-Day Free Trial",
+      "preferredSlot": "Morning (6:00 AM – 9:00 AM)",
+      "goal": "Fat Loss",
+      "status": "new",
+      "createdAt": "2026-12-07T16:29:31.392Z"
     }
   ],
   "transformations": [
