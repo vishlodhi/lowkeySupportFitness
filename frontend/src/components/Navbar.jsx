@@ -22,7 +22,7 @@ export function Navbar({ gymName, onOpenTrial }) {
         </nav>
 
         <div className="nav-actions">
-          <button type="button" className="btn btn-primary" onClick={() => onOpenTrial('7-Day Free Trial')}>
+          <button type="button" className="btn btn-primary btn-nav" onClick={() => onOpenTrial('7-Day Free Trial')}>
             Book Free Trial
           </button>
         </div>

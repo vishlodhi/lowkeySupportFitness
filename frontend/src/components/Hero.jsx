@@ -10,9 +10,11 @@ export function Hero({ stats, onOpenTrial }) {
                 <circle cx="12" cy="10" r="3" />
               </svg>
             </span>
-            <span className="location-city">Alambagh, Lucknow</span>
-            <span className="location-divider" aria-hidden="true" />
-            <span className="location-studio-tag">Calibrated Strength Studio</span>
+            <span className="location-text-group">
+              <span className="location-city">Alambagh, Lucknow</span>
+              <span className="location-divider" aria-hidden="true" />
+              <span className="location-studio-tag">Calibrated Strength Studio</span>
+            </span>
           </div>
           <h1 className="hero-title">
             Quiet Strength. <span>Unshakable</span> Support.
