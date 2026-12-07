@@ -1,20 +1,25 @@
 :root {
-  --bg: #08111e;
-  --surface: #0f1b2e;
-  --surface-elevated: #16263f;
-  --border: rgba(125, 211, 252, 0.14);
-  --border-strong: rgba(125, 211, 252, 0.28);
-  --ink: #f2f7ff;
-  --ink-muted: #9eb4d0;
-  --accent: #38bdf8;
-  --accent-light: #7dd3fc;
-  --accent-ink: #071324;
-  --accent-soft: rgba(56, 189, 248, 0.14);
-  --cta: #facc15;
-  --cta-hover: #fde047;
-  --cta-ink: #08111e;
-  --danger: #ff6b6b;
-  --success: #38bdf8;
+  --bg: #f3f5f8;
+  --surface: #ffffff;
+  --surface-soft: #eef2f6;
+  --surface-elevated: #ffffff;
+  --border: #dfe5ee;
+  --border-strong: #c7d2e0;
+  --ink: #111827;
+  --ink-muted: #4b5563;
+  --accent: #0284c7;
+  --accent-light: #38bdf8;
+  --accent-ink: #ffffff;
+  --accent-soft: #e0f2fe;
+  --accent-teal: #0d9488;
+  --accent-teal-soft: #e6f7f5;
+  --accent-indigo: #4f46e5;
+  --accent-indigo-soft: #eef2ff;
+  --cta: #27303f;
+  --cta-hover: #111827;
+  --cta-ink: #ffffff;
+  --danger: #dc2626;
+  --success: #059669;
 
   --font-display: 'Syne', system-ui, sans-serif;
   --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
@@ -33,7 +38,7 @@ html {
 
 body {
   margin: 0;
-  background-color: var(--bg);
+  background: linear-gradient(180deg, #ffffff 0%, #f3f5f8 35%, #eef2f6 100%);
   color: var(--ink);
   font-family: var(--font-sans);
   line-height: 1.6;
@@ -60,6 +65,14 @@ textarea {
 .section {
   padding: 5.5rem 0;
   border-top: 1px solid var(--border);
+}
+
+.section:nth-of-type(even) {
+  background: linear-gradient(180deg, rgba(255, 255, 255, 0.88) 0%, rgba(238, 244, 250, 0.85) 100%);
+}
+
+.section:nth-of-type(3n) {
+  background: linear-gradient(180deg, rgba(244, 248, 247, 0.85) 0%, rgba(255, 255, 255, 0.9) 100%);
 }
 
 .eyebrow {

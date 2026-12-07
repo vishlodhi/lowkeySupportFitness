@@ -1,19 +1,19 @@
 :root {
-  --bg: #08111e;
-  --surface: #0f1b2e;
-  --surface-2: #16263f;
-  --border: rgba(125, 211, 252, 0.14);
-  --border-strong: rgba(125, 211, 252, 0.28);
-  --ink: #f2f7ff;
-  --ink-muted: #9eb4d0;
-  --accent: #38bdf8;
-  --accent-ink: #071324;
-  --accent-soft: rgba(56, 189, 248, 0.14);
-  --cta: #facc15;
-  --cta-ink: #08111e;
-  --success: #38bdf8;
-  --warning: #fbbf24;
-  --danger: #f87171;
+  --bg: #f3f5f8;
+  --surface: #ffffff;
+  --surface-2: #eef2f6;
+  --border: #dfe5ee;
+  --border-strong: #c7d2e0;
+  --ink: #111827;
+  --ink-muted: #4b5563;
+  --accent: #0284c7;
+  --accent-ink: #ffffff;
+  --accent-soft: #e0f2fe;
+  --cta: #27303f;
+  --cta-ink: #ffffff;
+  --success: #059669;
+  --warning: #4f46e5;
+  --danger: #dc2626;
   --font-display: 'Syne', system-ui, sans-serif;
   --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
   --font-mono: 'JetBrains Mono', ui-monospace, monospace;
@@ -137,7 +137,8 @@ textarea {
 }
 
 .side-btn.active {
-  border-color: rgba(56, 189, 248, 0.45);
+  border-color: #bae6fd;
+  background: #e0f2fe;
   color: var(--accent);
 }
 
@@ -334,8 +335,8 @@ th {
 
 .pill.active,
 .pill.converted {
-  background: rgba(52, 211, 153, 0.16);
-  color: #6ee7b7;
+  background: #d1fae5;
+  color: #065f46;
 }
 
 .pill.new {
@@ -345,13 +346,13 @@ th {
 
 .pill.paused,
 .pill.contacted {
-  background: rgba(251, 191, 36, 0.15);
-  color: #fde68a;
+  background: #e0e7ff;
+  color: #3730a3;
 }
 
 .pill.archived {
-  background: rgba(156, 163, 175, 0.15);
-  color: #d1d5db;
+  background: #f1f5f9;
+  color: #475569;
 }
 
 .alert {
@@ -359,15 +360,15 @@ th {
   border-radius: 10px;
   font-size: 0.88rem;
   margin-bottom: 1rem;
-  background: rgba(248, 113, 113, 0.14);
-  border: 1px solid rgba(248, 113, 113, 0.4);
-  color: #fecaca;
+  background: #fee2e2;
+  border: 1px solid #f87171;
+  color: #991b1b;
 }
 
 .alert.ok {
-  background: rgba(52, 211, 153, 0.14);
-  border-color: rgba(52, 211, 153, 0.4);
-  color: #a7f3d0;
+  background: #d1fae5;
+  border-color: #34d399;
+  color: #065f46;
 }
 
 @media (max-width: 960px) {
