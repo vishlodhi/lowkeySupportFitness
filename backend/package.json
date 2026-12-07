@@ -1,0 +1,11 @@
+{
+  "name": "lowkey-support-fitness-backend",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "description": "REST API for LowKey Support Fitness gym website and admin dashboard",
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  }
+}

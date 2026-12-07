@@ -1,0 +1,185 @@
+export const FALLBACK_OVERVIEW = {
+  gymInfo: {
+    name: 'LowKey Support Fitness',
+    tagline: 'Quiet Strength. Unshakable Support.',
+    address: 'Alambagh, Lucknow, Uttar Pradesh',
+    phone: '+91 98110 42790',
+    email: 'hello@lowkeyfitness.in',
+    hours: 'Mon–Sat: 5:30 AM – 10:30 PM | Sun: 7:00 AM – 2:00 PM',
+  },
+  plans: [
+    {
+      id: 'plan_foundation',
+      name: 'Foundation',
+      badge: 'Start Strong',
+      monthlyPrice: 2499,
+      annualPrice: 21999,
+      description: 'Full access to calibrated strength floor, conditioning turf, and locker lounges.',
+      features: [
+        'Unlimited gym floor & turf access (5:30 AM – 10:30 PM)',
+        'Initial InBody composition & movement screen',
+        '2 group conditioning sessions per week',
+        'Steam room & recovery zone access',
+      ],
+      popular: false,
+    },
+    {
+      id: 'plan_support_pro',
+      name: 'Support Pro',
+      badge: 'Most Popular',
+      monthlyPrice: 4499,
+      annualPrice: 39999,
+      description: 'Structured progressive overload coaching, unlimited classes, and bi-weekly check-ins.',
+      features: [
+        'Everything in Foundation',
+        'Unlimited HIIT, Mobility & Kettlebell classes',
+        'Custom 8-week strength block updated every cycle',
+        'Bi-weekly nutrition & habit check-in with coach',
+        'Guest pass (2 per month)',
+      ],
+      popular: true,
+    },
+    {
+      id: 'plan_elite',
+      name: '1-on-1 Elite',
+      badge: 'Total Transformation',
+      monthlyPrice: 9999,
+      annualPrice: 89999,
+      description: 'Dedicated personal coach, tailored macro plan, and private recovery programming.',
+      features: [
+        '12 private 1-on-1 coaching sessions / month',
+        'Daily form video feedback & WhatsApp coach support',
+        'Personalized meal architecture & supplement guide',
+        'Priority slot booking & dedicated locker',
+      ],
+      popular: false,
+    },
+  ],
+  programs: [
+    {
+      id: 'prog_1',
+      title: 'Barbell & Hypertrophy',
+      category: 'Strength',
+      level: 'All Levels',
+      duration: '60 min',
+      schedule: 'Mon / Wed / Fri • 6:30 AM & 6:30 PM',
+      coach: 'Vikram Rathore',
+      capacity: 14,
+      enrolled: 11,
+      summary: 'Compound lifts, tempo control, and progressive overload tracked cycle by cycle.',
+    },
+    {
+      id: 'prog_2',
+      title: 'Engine Conditioning',
+      category: 'Metabolic',
+      level: 'Intermediate',
+      duration: '45 min',
+      schedule: 'Tue / Thu / Sat • 7:00 AM & 7:15 PM',
+      coach: 'Ananya Verma',
+      capacity: 16,
+      enrolled: 14,
+      summary: 'Sled pushes, SkiErg intervals, and rowers built to spike VO2 max without joint burnout.',
+    },
+    {
+      id: 'prog_3',
+      title: 'Kettlebell & Mobility Lab',
+      category: 'Mobility',
+      level: 'Beginner Friendly',
+      duration: '50 min',
+      schedule: 'Tue / Thu / Sun • 8:30 AM',
+      coach: 'Kabir Mehta',
+      capacity: 12,
+      enrolled: 9,
+      summary: 'Bulletproof hips, thoracic spine, and shoulders while building rotational core strength.',
+    },
+    {
+      id: 'prog_4',
+      title: 'Athletic Fat-Loss Camp',
+      category: 'Transformation',
+      level: 'All Levels',
+      duration: '55 min',
+      schedule: 'Mon–Fri • 7:30 AM & 8:00 PM',
+      coach: 'Rhea Kapoor',
+      capacity: 18,
+      enrolled: 15,
+      summary: 'High-accountability resistance circuits paired with realistic high-protein Indian meal prep.',
+    },
+  ],
+  trainers: [
+    {
+      id: 'tr_1',
+      name: 'Vikram Rathore',
+      specialty: 'Strength & Powerlifting',
+      experience: '9 yrs',
+      certifications: 'CSCS, Level 2 Strength Coach',
+      bio: 'Former national powerlifter focused on pain-free squat, bench, and deadlift mechanics.',
+    },
+    {
+      id: 'tr_2',
+      name: 'Ananya Verma',
+      specialty: 'Metabolic Conditioning & Hyrox',
+      experience: '7 yrs',
+      certifications: 'ACE CPT, Precision Nutrition L1',
+      bio: 'Builds relentless cardiovascular endurance and race-ready work capacity for busy professionals.',
+    },
+    {
+      id: 'tr_3',
+      name: 'Kabir Mehta',
+      specialty: 'Mobility, Rehab & Kettlebells',
+      experience: '6 yrs',
+      certifications: 'SFG I, FRCms Mobility Specialist',
+      bio: 'Helps desk-bound lifters unlock stiffness, fix posture, and move powerfully.',
+    },
+    {
+      id: 'tr_4',
+      name: 'Rhea Kapoor',
+      specialty: 'Body Recomposition & Nutrition',
+      experience: '8 yrs',
+      certifications: 'NASM CPT, Sports Nutritionist',
+      bio: 'Specializes in sustainable fat loss without crash diets or two-hour gym marathons.',
+    },
+  ],
+};
+
+export const TESTIMONIALS = [
+  {
+    name: 'Siddharth Khanna',
+    result: '-11 kg in 16 weeks',
+    plan: 'Support Pro',
+    quote:
+      'No loud ego-lifting vibe, no pushy sales. Just coaches who actually watch your squat form and adjust your weekly calories when work gets crazy.',
+  },
+  {
+    name: 'Meera Joshi',
+    result: 'First unassisted pull-up + zero back pain',
+    plan: '1-on-1 Elite',
+    quote:
+      'I joined intimidated by barbells. Kabir and Rhea rebuilt my core stability first—six months in, I deadlift 85 kg pain-free.',
+  },
+  {
+    name: 'Devansh Kulkarni',
+    result: '+4.5 kg lean mass',
+    plan: 'Foundation',
+    quote:
+      'Clean calibrated plates, turf that actually has space, and a quiet atmosphere at 6 AM where everyone shows up to work.',
+  },
+];
+
+export const FAQS = [
+  {
+    q: 'Can beginners join if I have never lifted weights before?',
+    a: 'Yes. Every new member gets an InBody assessment and a 45-minute movement screen so your coach sets safe starting weights and teaches proper technique from day one.',
+  },
+  {
+    q: 'How does the 7-day free trial work?',
+    a: 'Book a trial slot using the form on this page. You get full gym floor access plus two coached group sessions to test our training style before paying anything.',
+  },
+  {
+    q: 'Are nutrition plans included for Indian home-cooked meals?',
+    a: 'Support Pro and 1-on-1 Elite include practical macro frameworks tailored around dal, roti, paneer, eggs, chicken, and eating out—zero unrealistic Western meal templates.',
+  },
+  {
+    q: 'Can I pause my membership when travelling?',
+    a: 'Yes, annual and Support Pro members can freeze their plan for up to 30 days per year directly through the front desk or admin support.',
+  },
+];
