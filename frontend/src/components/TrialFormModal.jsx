@@ -95,7 +95,7 @@ export function TrialFormModal({ context, apiBase, onClose }) {
         <form className="form-grid" onSubmit={handleSubmit}>
           <div className="field full">
             <label htmlFor="modal-name">Full Name *</label>
-            <input id="modal-name" required value={name} onChange={(e) => setName(e.target.value)} placeholder="e.g. Rohan Verma" />
+            <input id="modal-name" required value={name} onChange={(e) => setName(e.target.value)} placeholder="e.g. Vishal Lodhi" />
           </div>
 
           <div className="field">

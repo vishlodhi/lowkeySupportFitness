@@ -86,7 +86,7 @@ export function ContactSection({ gymInfo, apiBase }) {
           <form className="form-grid" onSubmit={handleInquiry}>
             <div className="field">
               <label htmlFor="contact-name">Your Name *</label>
-              <input id="contact-name" required value={name} onChange={(e) => setName(e.target.value)} placeholder="Your full name" />
+              <input id="contact-name" required value={name} onChange={(e) => setName(e.target.value)} placeholder="e.g. Vishal Lodhi" />
             </div>
 
             <div className="field">
