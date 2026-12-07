@@ -268,7 +268,7 @@ const server = http.createServer(async (req, res) => {
         level: String(body.level || 'All Levels').trim(),
         duration: String(body.duration || '50 min').trim(),
         schedule: String(body.schedule || 'Mon / Wed / Fri • 7:00 AM').trim(),
-        coach: String(body.coach || 'Vikram Rathore').trim(),
+        coach: String(body.coach || 'Vishal Lodhi').trim(),
         capacity: Number(body.capacity || 15),
         enrolled: Number(body.enrolled || 0),
         summary: String(body.summary || '').trim(),

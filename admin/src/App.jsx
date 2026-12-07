@@ -45,7 +45,7 @@ export default function App() {
     level: 'All Levels',
     duration: '50 min',
     schedule: 'Mon / Wed / Fri • 7:00 AM',
-    coach: 'Vikram Rathore',
+    coach: 'Vishal Lodhi',
     capacity: 15,
     summary: '',
   });
@@ -208,7 +208,7 @@ export default function App() {
         level: 'All Levels',
         duration: '50 min',
         schedule: 'Mon / Wed / Fri • 7:00 AM',
-        coach: 'Vikram Rathore',
+        coach: 'Vishal Lodhi',
         capacity: 15,
         summary: '',
       });

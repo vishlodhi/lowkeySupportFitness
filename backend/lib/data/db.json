@@ -72,7 +72,7 @@
       "level": "All Levels",
       "duration": "60 min",
       "schedule": "Mon / Wed / Fri • 6:30 AM & 6:30 PM",
-      "coach": "Vikram Rathore",
+      "coach": "Vishal Lodhi",
       "capacity": 14,
       "enrolled": 11,
       "summary": "Compound lifts, tempo control, and progressive overload tracked cycle by cycle."
@@ -84,7 +84,7 @@
       "level": "Intermediate",
       "duration": "45 min",
       "schedule": "Tue / Thu / Sat • 7:00 AM & 7:15 PM",
-      "coach": "Ananya Verma",
+      "coach": "Vimal Maurya",
       "capacity": 16,
       "enrolled": 14,
       "summary": "Sled pushes, SkiErg intervals, and rowers built to spike VO2 max without joint burnout."
@@ -96,7 +96,7 @@
       "level": "Beginner Friendly",
       "duration": "50 min",
       "schedule": "Tue / Thu / Sun • 8:30 AM",
-      "coach": "Kabir Mehta",
+      "coach": "Ashish Kumar",
       "capacity": 12,
       "enrolled": 9,
       "summary": "Bulletproof hips, thoracic spine, and shoulders while building rotational core strength."
@@ -108,7 +108,7 @@
       "level": "All Levels",
       "duration": "55 min",
       "schedule": "Mon–Fri • 7:30 AM & 8:00 PM",
-      "coach": "Rhea Kapoor",
+      "coach": "Pooja Singh",
       "capacity": 18,
       "enrolled": 15,
       "summary": "High-accountability resistance circuits paired with realistic high-protein Indian meal prep."
@@ -117,35 +117,39 @@
   "trainers": [
     {
       "id": "tr_1",
-      "name": "Vikram Rathore",
-      "specialty": "Strength & Powerlifting",
+      "name": "Vishal Lodhi",
+      "specialty": "Founder • Strength & Powerlifting",
       "experience": "9 yrs",
-      "certifications": "CSCS, Level 2 Strength Coach",
-      "bio": "Former national powerlifter focused on pain-free squat, bench, and deadlift mechanics."
+      "certifications": "CSCS, Level 2 Strength Coach • Alambagh, Lucknow",
+      "bio": "Founder at LowKey Support Fitness Lucknow focused on pain-free squat, bench, and deadlift mechanics.",
+      "photo": "/images/coach-vishal.jpg"
     },
     {
       "id": "tr_2",
-      "name": "Ananya Verma",
-      "specialty": "Metabolic Conditioning & Hyrox",
+      "name": "Vimal Maurya",
+      "specialty": "Metabolic Conditioning & Athletics",
       "experience": "7 yrs",
-      "certifications": "ACE CPT, Precision Nutrition L1",
-      "bio": "Builds relentless cardiovascular endurance and race-ready work capacity for busy professionals."
+      "certifications": "ACE CPT, Conditioning Specialist • Lucknow",
+      "bio": "Builds relentless cardiovascular endurance and work capacity for busy professionals in Lucknow.",
+      "photo": "/images/coach-vimal.jpg"
     },
     {
       "id": "tr_3",
-      "name": "Kabir Mehta",
+      "name": "Ashish Kumar",
       "specialty": "Mobility, Rehab & Kettlebells",
       "experience": "6 yrs",
-      "certifications": "SFG I, FRCms Mobility Specialist",
-      "bio": "Helps desk-bound lifters unlock stiffness, fix posture, and move powerfully."
+      "certifications": "SFG I, FRCms Mobility Specialist • Lucknow",
+      "bio": "Helps desk-bound lifters at our Alambagh studio unlock stiffness, fix posture, and move powerfully.",
+      "photo": "/images/coach-ashish.jpg"
     },
     {
       "id": "tr_4",
-      "name": "Rhea Kapoor",
+      "name": "Pooja Singh",
       "specialty": "Body Recomposition & Nutrition",
       "experience": "8 yrs",
-      "certifications": "NASM CPT, Sports Nutritionist",
-      "bio": "Specializes in sustainable fat loss without crash diets or two-hour gym marathons."
+      "certifications": "NASM CPT, Sports Nutritionist • Lucknow",
+      "bio": "Specializes in sustainable fat loss with practical home-cooked Indian nutrition plans.",
+      "photo": ""
     }
   ],
   "members": [
