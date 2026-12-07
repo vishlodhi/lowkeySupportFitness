@@ -143,6 +143,38 @@ export const FALLBACK_OVERVIEW = {
       bio: 'Specializes in sustainable fat loss with practical home-cooked Indian nutrition plans.',
     },
   ],
+  transformations: [
+    {
+      id: 'trf_1',
+      name: 'Vishal Lodhi',
+      result: '-21 kg Fat Loss',
+      timeframe: '24 Weeks',
+      plan: 'Strength & Recomp',
+      story: 'Consistent barbell training, daily step goals, and practical high-protein home meals at Alambagh studio.',
+      image: '/images/transformation-vishal.jpg',
+      createdAt: '2026-11-20',
+    },
+    {
+      id: 'trf_2',
+      name: 'Vishal Lodhi',
+      result: 'Lifestyle & Posture Reset',
+      timeframe: '24 Weeks',
+      plan: 'LowKey Coaching',
+      story: 'Sustainable fat loss that transformed energy, confidence, and everyday fitness without crash dieting.',
+      image: '/images/transformation-vishal-2.jpg',
+      createdAt: '2026-11-24',
+    },
+    {
+      id: 'trf_3',
+      name: 'Vishal Lodhi',
+      result: 'Muscle Definition & Conditioning',
+      timeframe: '24 Weeks',
+      plan: 'Barbell & Conditioning',
+      story: 'Built lean upper-body strength and athletic conditioning without starving or marathon cardio.',
+      image: '/images/transformation-vishal-3.jpg',
+      createdAt: '2026-11-28',
+    },
+  ],
 };
 
 export const TESTIMONIALS = [

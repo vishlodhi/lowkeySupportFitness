@@ -17,7 +17,7 @@ export function Navbar({ gymName, onOpenTrial }) {
           <a href="#calculator">Macro Lab</a>
           <a href="#plans">Memberships</a>
           <a href="#coaches">Coaches</a>
-          <a href="#gallery">Studio Art</a>
+          <a href="#transformations">Transformations</a>
           <a href="#contact">Visit</a>
         </nav>
 

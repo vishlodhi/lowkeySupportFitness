@@ -43,7 +43,13 @@ export function TrialFormModal({ context, apiBase, onClose }) {
         body: JSON.stringify(payload),
       });
 
-      const data = await res.json();
+      const rawText = await res.text();
+      let data = {};
+      try {
+        data = JSON.parse(rawText);
+      } catch {
+        throw new Error(res.status === 404 ? 'Backend URL not configured (404)' : 'Invalid server response');
+      }
       if (!res.ok) {
         throw new Error(data.error || 'Could not submit request');
       }

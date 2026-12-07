@@ -246,28 +246,28 @@
       "timeframe": "24 Weeks",
       "plan": "Strength & Recomp",
       "story": "Consistent barbell training, daily step goals, and practical high-protein home meals at Alambagh studio.",
-      "image": "/images/coach-vishal.jpg",
+      "image": "/images/transformation-vishal.jpg",
       "createdAt": "2026-11-20"
     },
     {
       "id": "trf_2",
-      "name": "Ashish Nigam",
-      "result": "+6 kg Lean Muscle",
-      "timeframe": "18 Weeks",
-      "plan": "Barbell & Hypertrophy",
-      "story": "Fixed shoulder mobility first, then progressed safely on compound lifts with tracked nutrition.",
-      "image": "/images/coach-ashish.jpg",
-      "createdAt": "2026-11-28"
+      "name": "Vishal Lodhi",
+      "result": "Lifestyle & Posture Reset",
+      "timeframe": "24 Weeks",
+      "plan": "LowKey Coaching",
+      "story": "Sustainable fat loss that transformed energy, confidence, and everyday fitness without crash dieting.",
+      "image": "/images/transformation-vishal-2.jpg",
+      "createdAt": "2026-11-24"
     },
     {
       "id": "trf_3",
-      "name": "Vimal Maurya",
-      "result": "-12 kg & Conditioning PR",
-      "timeframe": "16 Weeks",
-      "plan": "Engine Conditioning",
-      "story": "Dropped waist size while building stamina through 45-minute metabolic circuits.",
-      "image": "/images/coach-vimal.jpg",
-      "createdAt": "2026-12-02"
+      "name": "Vishal Lodhi",
+      "result": "Muscle Definition & Conditioning",
+      "timeframe": "24 Weeks",
+      "plan": "Barbell & Conditioning",
+      "story": "Built lean upper-body strength and athletic conditioning without starving or marathon cardio.",
+      "image": "/images/transformation-vishal-3.jpg",
+      "createdAt": "2026-11-28"
     }
   ]
 }

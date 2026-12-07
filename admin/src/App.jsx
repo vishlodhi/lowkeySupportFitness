@@ -1,9 +1,22 @@
 import { useCallback, useEffect, useState } from 'react';
 
-const API_BASE = import.meta.env.VITE_API_URL || '';
+const ENV_API_BASE = (import.meta.env.VITE_API_URL || '').trim().replace(/\/+$/, '');
 const isLocalhost =
   typeof window !== 'undefined' && ['localhost', '127.0.0.1'].includes(window.location.hostname);
 const WEBSITE_URL = import.meta.env.VITE_SITE_URL || (isLocalhost ? 'http://localhost:5173' : '');
+
+async function parseJsonSafe(res) {
+  const text = await res.text();
+  try {
+    return JSON.parse(text);
+  } catch {
+    throw new Error(
+      res.status === 404
+        ? 'API route not found (404). Make sure VITE_API_URL points to your Render backend URL.'
+        : text.slice(0, 120) || `Server returned status ${res.status}`,
+    );
+  }
+}
 
 function formatINR(value) {
   return new Intl.NumberFormat('en-IN', {
@@ -13,8 +26,32 @@ function formatINR(value) {
   }).format(value || 0);
 }
 
+function compressImageToDataUrl(file, maxWidth = 900) {
+  return new Promise((resolve, reject) => {
+    const reader = new FileReader();
+    reader.onload = () => {
+      const img = new Image();
+      img.onload = () => {
+        const scale = Math.min(1, maxWidth / img.width);
+        const canvas = document.createElement('canvas');
+        canvas.width = Math.round(img.width * scale);
+        canvas.height = Math.round(img.height * scale);
+        const ctx = canvas.getContext('2d');
+        ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+        resolve(canvas.toDataURL('image/jpeg', 0.82));
+      };
+      img.onerror = () => reject(new Error('Invalid image file'));
+      img.src = reader.result;
+    };
+    reader.onerror = () => reject(new Error('Could not read file'));
+    reader.readAsDataURL(file);
+  });
+}
+
 export default function App() {
   const [token, setToken] = useState(() => localStorage.getItem('lk_admin_token') || '');
+  const [customApiUrl, setCustomApiUrl] = useState(() => localStorage.getItem('lk_api_url') || '');
+  const apiBase = ENV_API_BASE || customApiUrl.trim().replace(/\/+$/, '');
   const [adminUser, setAdminUser] = useState(null);
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
@@ -26,6 +63,7 @@ export default function App() {
   const [inquiries, setInquiries] = useState([]);
   const [programs, setPrograms] = useState([]);
   const [plans, setPlans] = useState([]);
+  const [transformations, setTransformations] = useState([]);
   const [gymInfo, setGymInfo] = useState(null);
   const [banner, setBanner] = useState(null);
   const [memberSearch, setMemberSearch] = useState('');
@@ -49,10 +87,18 @@ export default function App() {
     capacity: 15,
     summary: '',
   });
+  const [newTransformation, setNewTransformation] = useState({
+    name: '',
+    result: '',
+    timeframe: '16 Weeks',
+    plan: 'Support Pro',
+    story: '',
+    image: '',
+  });
 
   const apiFetch = useCallback(
     async (path, options = {}) => {
-      const res = await fetch(`${API_BASE}${path}`, {
+      const res = await fetch(`${apiBase}${path}`, {
         ...options,
         headers: {
           'Content-Type': 'application/json',
@@ -60,7 +106,7 @@ export default function App() {
           ...(options.headers || {}),
         },
       });
-      const data = await res.json().catch(() => ({}));
+      const data = await parseJsonSafe(res);
       if (res.status === 401) {
         localStorage.removeItem('lk_admin_token');
         setToken('');
@@ -72,7 +118,7 @@ export default function App() {
       }
       return data;
     },
-    [token],
+    [apiBase, token],
   );
 
   const loadAll = useCallback(async () => {
@@ -91,6 +137,7 @@ export default function App() {
       setInquiries(inqRes);
       setPrograms(overRes.programs || []);
       setPlans(overRes.plans || []);
+      setTransformations(overRes.transformations || []);
       setGymInfo(overRes.gymInfo || null);
     } catch (err) {
       setBanner({ type: 'err', text: err.message });
@@ -104,13 +151,20 @@ export default function App() {
   async function handleLogin(e) {
     e.preventDefault();
     setAuthError('');
+    if (!apiBase && !isLocalhost) {
+      setAuthError('Backend URL is missing. Enter your Render URL below or set VITE_API_URL in Vercel and redeploy.');
+      return;
+    }
     try {
-      const res = await fetch(`${API_BASE}/api/auth/login`, {
+      if (customApiUrl.trim()) {
+        localStorage.setItem('lk_api_url', customApiUrl.trim().replace(/\/+$/, ''));
+      }
+      const res = await fetch(`${apiBase}/api/auth/login`, {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
         body: JSON.stringify({ email, password }),
       });
-      const data = await res.json();
+      const data = await parseJsonSafe(res);
       if (!res.ok) throw new Error(data.error || 'Login failed');
       localStorage.setItem('lk_admin_token', data.token);
       setToken(data.token);
@@ -224,6 +278,44 @@ export default function App() {
     loadAll();
   }
 
+  async function handleTransformationFile(e) {
+    const file = e.target.files?.[0];
+    if (!file) return;
+    try {
+      const dataUrl = await compressImageToDataUrl(file);
+      setNewTransformation((prev) => ({ ...prev, image: dataUrl }));
+    } catch (err) {
+      setBanner({ type: 'err', text: err.message });
+    }
+  }
+
+  async function handleAddTransformation(e) {
+    e.preventDefault();
+    try {
+      await apiFetch('/api/transformations', {
+        method: 'POST',
+        body: JSON.stringify(newTransformation),
+      });
+      setNewTransformation({
+        name: '',
+        result: '',
+        timeframe: '16 Weeks',
+        plan: 'Support Pro',
+        story: '',
+        image: '',
+      });
+      setBanner({ type: 'ok', text: 'Transformation story published to website gallery.' });
+      loadAll();
+    } catch (err) {
+      setBanner({ type: 'err', text: err.message });
+    }
+  }
+
+  async function deleteTransformation(id) {
+    await apiFetch(`/api/transformations/${id}`, { method: 'DELETE' });
+    loadAll();
+  }
+
   async function handleSaveGymInfo(e) {
     e.preventDefault();
     try {
@@ -282,6 +374,20 @@ export default function App() {
             />
           </div>
 
+          {!ENV_API_BASE && !isLocalhost && (
+            <div className="field">
+              <label htmlFor="admin-api-url">Backend API URL (Render)</label>
+              <input
+                id="admin-api-url"
+                type="url"
+                required
+                value={customApiUrl}
+                onChange={(e) => setCustomApiUrl(e.target.value)}
+                placeholder="https://your-service.onrender.com"
+              />
+            </div>
+          )}
+
           <button type="submit" className="btn btn-primary">
             Sign In to Dashboard
           </button>
@@ -331,6 +437,10 @@ export default function App() {
             <span>Programs</span>
             <span className="mono">{programs.length}</span>
           </button>
+          <button type="button" className={`side-btn ${tab === 'transformations' ? 'active' : ''}`} onClick={() => setTab('transformations')}>
+            <span>Transformations</span>
+            <span className="mono">{transformations.length}</span>
+          </button>
           <button type="button" className={`side-btn ${tab === 'studio' ? 'active' : ''}`} onClick={() => setTab('studio')}>
             <span>Studio & Plans</span>
           </button>
@@ -356,6 +466,7 @@ export default function App() {
               {tab === 'inquiries' && 'Trial Requests & Leads'}
               {tab === 'members' && 'Active & Paused Members'}
               {tab === 'programs' && 'Training Programs'}
+              {tab === 'transformations' && 'Transformation Gallery'}
               {tab === 'studio' && 'Studio Info & Pricing'}
             </h1>
             <div className="muted">
@@ -716,6 +827,136 @@ export default function App() {
                         </td>
                         <td>
                           <button type="button" className="btn btn-danger btn-sm" onClick={() => deleteProgram(p.id)}>
+                            Delete
+                          </button>
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          </>
+        )}
+
+        {tab === 'transformations' && (
+          <>
+            <form className="panel" onSubmit={handleAddTransformation}>
+              <div className="panel-head">
+                <h2 className="panel-title">Upload Member Transformation</h2>
+              </div>
+              <div className="form-row">
+                <div className="field">
+                  <label>Member Name</label>
+                  <input
+                    required
+                    value={newTransformation.name}
+                    onChange={(e) => setNewTransformation({ ...newTransformation, name: e.target.value })}
+                    placeholder="e.g. Vishal Lodhi"
+                  />
+                </div>
+                <div className="field">
+                  <label>Milestone / Result</label>
+                  <input
+                    required
+                    value={newTransformation.result}
+                    onChange={(e) => setNewTransformation({ ...newTransformation, result: e.target.value })}
+                    placeholder="e.g. -21 kg Fat Loss"
+                  />
+                </div>
+                <div className="field">
+                  <label>Timeframe</label>
+                  <input
+                    value={newTransformation.timeframe}
+                    onChange={(e) => setNewTransformation({ ...newTransformation, timeframe: e.target.value })}
+                    placeholder="e.g. 24 Weeks"
+                  />
+                </div>
+                <div className="field">
+                  <label>Program / Plan</label>
+                  <input
+                    value={newTransformation.plan}
+                    onChange={(e) => setNewTransformation({ ...newTransformation, plan: e.target.value })}
+                    placeholder="Support Pro"
+                  />
+                </div>
+                <div className="field">
+                  <label>Upload Photo (Phone / PC)</label>
+                  <input type="file" accept="image/*" onChange={handleTransformationFile} />
+                </div>
+                <div className="field">
+                  <label>Or Photo URL</label>
+                  <input
+                    value={newTransformation.image}
+                    onChange={(e) => setNewTransformation({ ...newTransformation, image: e.target.value })}
+                    placeholder="https://... or auto-filled from upload"
+                  />
+                </div>
+              </div>
+              <div className="field" style={{ marginTop: '0.85rem' }}>
+                <label>Transformation Story</label>
+                <input
+                  value={newTransformation.story}
+                  onChange={(e) => setNewTransformation({ ...newTransformation, story: e.target.value })}
+                  placeholder="How they achieved this milestone..."
+                />
+              </div>
+              {newTransformation.image && (
+                <div style={{ marginTop: '0.85rem' }}>
+                  <img
+                    src={newTransformation.image}
+                    alt="Preview"
+                    style={{ width: '120px', height: '120px', objectFit: 'cover', borderRadius: '12px', border: '1px solid var(--border)' }}
+                  />
+                </div>
+              )}
+              <div style={{ marginTop: '1rem' }}>
+                <button type="submit" className="btn btn-primary">
+                  Publish to Gallery
+                </button>
+              </div>
+            </form>
+
+            <div className="panel">
+              <div className="panel-head">
+                <h2 className="panel-title">Live Transformation Gallery</h2>
+              </div>
+              <div className="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>Photo</th>
+                      <th>Member</th>
+                      <th>Milestone</th>
+                      <th>Story</th>
+                      <th>Action</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {transformations.map((item) => (
+                      <tr key={item.id}>
+                        <td>
+                          {item.image ? (
+                            <img
+                              src={item.image}
+                              alt={item.name}
+                              style={{ width: '48px', height: '48px', objectFit: 'cover', borderRadius: '10px' }}
+                            />
+                          ) : (
+                            <span className="mono muted">No photo</span>
+                          )}
+                        </td>
+                        <td>
+                          <strong>{item.name}</strong>
+                          <div className="mono muted">{item.plan}</div>
+                        </td>
+                        <td>
+                          <span className="pill active">{item.result}</span>
+                          <div className="mono muted">{item.timeframe}</div>
+                        </td>
+                        <td className="muted">{item.story || '—'}</td>
+                        <td>
+                          <button type="button" className="btn btn-danger btn-sm" onClick={() => deleteTransformation(item.id)}>
                             Delete
                           </button>
                         </td>

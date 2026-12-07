@@ -10,10 +10,11 @@ import { Navbar } from './components/Navbar';
 import { ProgramsSection } from './components/ProgramsSection';
 import { TestimonialsAndFaq } from './components/TestimonialsAndFaq';
 import { TrainersSection } from './components/TrainersSection';
+import { TransformationsSection } from './components/TransformationsSection';
 import { TrialFormModal } from './components/TrialFormModal';
 import { FALLBACK_OVERVIEW } from './data/fallbackData';
 
-const API_BASE = import.meta.env.VITE_API_URL || '';
+const API_BASE = (import.meta.env.VITE_API_URL || '').trim().replace(/\/+$/, '');
 
 function App() {
   const [overview, setOverview] = useState(FALLBACK_OVERVIEW);
@@ -27,7 +28,14 @@ function App() {
         if (!res.ok) return;
         const data = await res.json();
         if (active && data?.plans) {
-          setOverview(data);
+          setOverview({
+            ...FALLBACK_OVERVIEW,
+            ...data,
+            transformations:
+              Array.isArray(data.transformations) && data.transformations.length > 0
+                ? data.transformations
+                : FALLBACK_OVERVIEW.transformations,
+          });
         }
       } catch {
         // Fallback overview remains active if API is offline
@@ -62,6 +70,10 @@ function App() {
           onSelectPlan={(plan, billingCycle) => setModalContext({ plan, billingCycle })}
         />
         <TrainersSection trainers={overview.trainers} />
+        <TransformationsSection
+          transformations={overview.transformations}
+          onOpenTrial={(interest) => setModalContext({ interest })}
+        />
         <BrandGallerySection />
         <TestimonialsAndFaq />
         <ContactSection gymInfo={overview.gymInfo} apiBase={API_BASE} />
