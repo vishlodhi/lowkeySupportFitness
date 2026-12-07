@@ -3,7 +3,17 @@ export function Hero({ stats, onOpenTrial }) {
     <section id="top" className="hero">
       <div className="container hero-grid">
         <div>
-          <span className="eyebrow">● Alambagh, Lucknow • Calibrated Strength Studio</span>
+          <div className="hero-location-badge">
+            <span className="location-pin-chip" aria-hidden="true">
+              <svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" strokeWidth="2.3" strokeLinecap="round" strokeLinejoin="round">
+                <path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z" />
+                <circle cx="12" cy="10" r="3" />
+              </svg>
+            </span>
+            <span className="location-city">Alambagh, Lucknow</span>
+            <span className="location-divider" aria-hidden="true" />
+            <span className="location-studio-tag">Calibrated Strength Studio</span>
+          </div>
           <h1 className="hero-title">
             Quiet Strength. <span>Unshakable</span> Support.
           </h1>

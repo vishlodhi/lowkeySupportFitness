@@ -27,7 +27,6 @@ To run only the frontend without backend/admin:
 npm run dev:frontend
 ```
 
-## Default Admin Login
+## Admin Login
 
-- **Email:** `admin@lowkeyfitness.com`
-- **Password:** `LowKey@2026`
+Sign in at the Admin Portal (`http://localhost:5174` locally or your Vercel Admin URL) using your configured founder credentials.

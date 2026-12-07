@@ -33,10 +33,10 @@ function createInitialData() {
     admins: [
       {
         id: 'adm_1',
-        name: 'Vikram Rathore',
-        email: 'admin@lowkeyfitness.com',
+        name: 'Vishal Lodhi',
+        email: 'vishallodhi@lowkeysupport',
         role: 'Founder & Head Coach',
-        passwordHash: hashPassword('LowKey@2026'),
+        passwordHash: hashPassword('vishal@933605'),
       },
     ],
     plans: [

@@ -1,6 +1,9 @@
 import { useCallback, useEffect, useState } from 'react';
 
 const API_BASE = import.meta.env.VITE_API_URL || '';
+const isLocalhost =
+  typeof window !== 'undefined' && ['localhost', '127.0.0.1'].includes(window.location.hostname);
+const WEBSITE_URL = import.meta.env.VITE_SITE_URL || (isLocalhost ? 'http://localhost:5173' : '');
 
 function formatINR(value) {
   return new Intl.NumberFormat('en-IN', {
@@ -13,8 +16,8 @@ function formatINR(value) {
 export default function App() {
   const [token, setToken] = useState(() => localStorage.getItem('lk_admin_token') || '');
   const [adminUser, setAdminUser] = useState(null);
-  const [email, setEmail] = useState('admin@lowkeyfitness.com');
-  const [password, setPassword] = useState('LowKey@2026');
+  const [email, setEmail] = useState('');
+  const [password, setPassword] = useState('');
   const [authError, setAuthError] = useState('');
   const [tab, setTab] = useState('overview');
 
@@ -256,22 +259,32 @@ export default function App() {
           {authError && <div className="alert">{authError}</div>}
 
           <div className="field">
-            <label htmlFor="admin-email">Admin Email</label>
-            <input id="admin-email" type="email" required value={email} onChange={(e) => setEmail(e.target.value)} />
+            <label htmlFor="admin-email">Admin ID / Email</label>
+            <input
+              id="admin-email"
+              type="text"
+              required
+              value={email}
+              onChange={(e) => setEmail(e.target.value)}
+              placeholder="vishallodhi@lowkeysupport"
+            />
           </div>
 
           <div className="field">
             <label htmlFor="admin-pass">Password</label>
-            <input id="admin-pass" type="password" required value={password} onChange={(e) => setPassword(e.target.value)} />
+            <input
+              id="admin-pass"
+              type="password"
+              required
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+              placeholder="Enter admin password"
+            />
           </div>
 
           <button type="submit" className="btn btn-primary">
             Sign In to Dashboard
           </button>
-
-          <div className="mono muted" style={{ fontSize: '0.75rem' }}>
-            Default local login: admin@lowkeyfitness.com / LowKey@2026
-          </div>
         </form>
       </div>
     );
@@ -324,9 +337,11 @@ export default function App() {
         </nav>
 
         <div style={{ marginTop: 'auto', display: 'flex', flexDirection: 'column', gap: '0.6rem' }}>
-          <a href="http://localhost:5173" target="_blank" rel="noreferrer" className="btn" style={{ textDecoration: 'none' }}>
-            Open Website ↗
-          </a>
+          {WEBSITE_URL && (
+            <a href={WEBSITE_URL} target="_blank" rel="noreferrer" className="btn" style={{ textDecoration: 'none' }}>
+              Open Website ↗
+            </a>
+          )}
           <button type="button" className="btn btn-danger" onClick={handleLogout}>
             Sign Out
           </button>
