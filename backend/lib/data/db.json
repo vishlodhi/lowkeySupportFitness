@@ -11,9 +11,9 @@
     {
       "id": "adm_1",
       "name": "Vishal Lodhi",
-      "email": "vishallodhi@lowkeysupport",
+      "email": "vishallodhi@lowkeyfitness.com",
       "role": "Founder & Head Coach",
-      "passwordHash": "588fe6576e9f026deea092acb71342e4:9b16ace2c99e50335f684598f3426db8b162bada78c4d39402cd1a840abbf05ac93eaf30375095512bee059c46bfb617a3a24c345af646641431a7e797e9cdf2"
+      "passwordHash": "b4a6b132a84450d599b9eb9070ad9f29:a16bb93923aa9eb9559edf0cd8330a7797caf5a7e77fcc3d7b048028303461411f91f5894f1e9a68f82508d3fc586e74503bd36f22bf220fd2412a6e46f75a35"
     }
   ],
   "plans": [
@@ -96,7 +96,7 @@
       "level": "Beginner Friendly",
       "duration": "50 min",
       "schedule": "Tue / Thu / Sun • 8:30 AM",
-      "coach": "Ashish Kumar",
+      "coach": "Ashish Nigam",
       "capacity": 12,
       "enrolled": 9,
       "summary": "Bulletproof hips, thoracic spine, and shoulders while building rotational core strength."
@@ -135,7 +135,7 @@
     },
     {
       "id": "tr_3",
-      "name": "Ashish Kumar",
+      "name": "Ashish Nigam",
       "specialty": "Mobility, Rehab & Kettlebells",
       "experience": "6 yrs",
       "certifications": "SFG I, FRCms Mobility Specialist • Lucknow",

@@ -266,7 +266,7 @@ export default function App() {
               required
               value={email}
               onChange={(e) => setEmail(e.target.value)}
-              placeholder="vishallodhi@lowkeysupport"
+              placeholder="vishallodhi@lowkeyfitness.com"
             />
           </div>
 

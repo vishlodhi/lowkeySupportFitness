@@ -34,7 +34,7 @@ function createInitialData() {
       {
         id: 'adm_1',
         name: 'Vishal Lodhi',
-        email: 'vishallodhi@lowkeysupport',
+        email: 'vishallodhi@lowkeyfitness.com',
         role: 'Founder & Head Coach',
         passwordHash: hashPassword('vishal@933605'),
       },
@@ -119,7 +119,7 @@ function createInitialData() {
         level: 'Beginner Friendly',
         duration: '50 min',
         schedule: 'Tue / Thu / Sun • 8:30 AM',
-        coach: 'Ashish Kumar',
+        coach: 'Ashish Nigam',
         capacity: 12,
         enrolled: 9,
         summary: 'Bulletproof hips, thoracic spine, and shoulders while building rotational core strength.',
@@ -158,7 +158,7 @@ function createInitialData() {
       },
       {
         id: 'tr_3',
-        name: 'Ashish Kumar',
+        name: 'Ashish Nigam',
         photo: '/images/coach-ashish.jpg',
         specialty: 'Mobility, Rehab & Kettlebells',
         experience: '6 yrs',
