@@ -87,7 +87,7 @@ export const FALLBACK_OVERVIEW = {
       level: 'Beginner Friendly',
       duration: '50 min',
       schedule: 'Tue / Thu / Sun • 8:30 AM',
-      coach: 'Ashish Kumar',
+      coach: 'Ashish Nigam',
       capacity: 12,
       enrolled: 9,
       summary: 'Bulletproof hips, thoracic spine, and shoulders while building rotational core strength.',
@@ -126,7 +126,7 @@ export const FALLBACK_OVERVIEW = {
     },
     {
       id: 'tr_3',
-      name: 'Ashish Kumar',
+      name: 'Ashish Nigam',
       photo: '/images/coach-ashish.jpg',
       specialty: 'Mobility, Rehab & Kettlebells',
       experience: '6 yrs',
@@ -154,7 +154,7 @@ export const TESTIMONIALS = [
       'No loud ego-lifting vibe, no pushy sales. Just coaches who actually watch your squat form and adjust your weekly calories when work gets crazy.',
   },
   {
-    name: 'Ashish Kumar',
+    name: 'Ashish Nigam',
     result: 'First unassisted pull-up + zero back pain',
     plan: '1-on-1 Elite',
     quote:
