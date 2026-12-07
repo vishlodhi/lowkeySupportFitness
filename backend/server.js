@@ -19,7 +19,7 @@ function parseBody(req) {
     let raw = '';
     req.on('data', (chunk) => {
       raw += chunk;
-      if (raw.length > 1_000_000) {
+      if (raw.length > 6_000_000) {
         reject(new Error('Payload too large'));
       }
     });
@@ -97,6 +97,7 @@ const server = http.createServer(async (req, res) => {
         plans: db.plans,
         programs: db.programs,
         trainers: db.trainers,
+        transformations: db.transformations || [],
         stats: {
           activeMembers: db.members.filter((m) => m.status === 'active').length,
           totalPrograms: db.programs.length,
@@ -485,6 +486,54 @@ const server = http.createServer(async (req, res) => {
         return;
       }
       db.inquiries = next;
+      writeDb(db);
+      sendJson(res, 200, { deleted: true });
+      return;
+    }
+
+    // Transformations Gallery
+    if (req.method === 'GET' && pathname === '/api/transformations') {
+      const db = readDb();
+      sendJson(res, 200, db.transformations || []);
+      return;
+    }
+
+    if (req.method === 'POST' && pathname === '/api/transformations') {
+      if (!requireAdmin(req, res)) return;
+      const body = await parseBody(req);
+      if (!body.name || !body.result) {
+        sendJson(res, 400, { error: 'Member name and transformation result are required.' });
+        return;
+      }
+      const db = readDb();
+      if (!Array.isArray(db.transformations)) db.transformations = [];
+      const item = {
+        id: generateId('trf'),
+        name: String(body.name).trim(),
+        result: String(body.result).trim(),
+        timeframe: String(body.timeframe || '16 Weeks').trim(),
+        plan: String(body.plan || 'Support Pro').trim(),
+        story: String(body.story || '').trim(),
+        image: String(body.image || '').trim(),
+        createdAt: new Date().toISOString().slice(0, 10),
+      };
+      db.transformations.unshift(item);
+      writeDb(db);
+      sendJson(res, 201, item);
+      return;
+    }
+
+    const trfParams = matchPath(pathname, '/api/transformations/:id');
+    if (trfParams && req.method === 'DELETE') {
+      if (!requireAdmin(req, res)) return;
+      const db = readDb();
+      const current = db.transformations || [];
+      const next = current.filter((t) => t.id !== trfParams.id);
+      if (next.length === current.length) {
+        sendJson(res, 404, { error: 'Transformation entry not found.' });
+        return;
+      }
+      db.transformations = next;
       writeDb(db);
       sendJson(res, 200, { deleted: true });
       return;

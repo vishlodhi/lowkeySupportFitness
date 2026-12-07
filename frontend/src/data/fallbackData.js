@@ -3,8 +3,8 @@ export const FALLBACK_OVERVIEW = {
     name: 'LowKey Support Fitness',
     tagline: 'Quiet Strength. Unshakable Support.',
     address: 'Alambagh, Lucknow, Uttar Pradesh',
-    phone: '+91 98110 42790',
-    email: 'hello@lowkeyfitness.in',
+    phone: '+91 78440 86645',
+    email: 'lowkeysupportfitness@gmail.com',
     hours: 'Mon–Sat: 5:30 AM – 10:30 PM | Sun: 7:00 AM – 2:00 PM',
   },
   plans: [

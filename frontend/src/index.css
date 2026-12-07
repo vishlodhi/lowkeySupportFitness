@@ -21,9 +21,9 @@
   --danger: #dc2626;
   --success: #059669;
 
-  --font-display: 'Syne', system-ui, sans-serif;
-  --font-sans: 'Plus Jakarta Sans', system-ui, -apple-system, sans-serif;
-  --font-mono: 'JetBrains Mono', ui-monospace, monospace;
+  --font-display: 'Montserrat', system-ui, -apple-system, sans-serif;
+  --font-sans: 'Montserrat', system-ui, -apple-system, sans-serif;
+  --font-mono: 'Montserrat', system-ui, -apple-system, sans-serif;
 }
 
 *,
