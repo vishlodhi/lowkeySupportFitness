@@ -10,10 +10,10 @@
   "admins": [
     {
       "id": "adm_1",
-      "name": "Vikram Rathore",
-      "email": "admin@lowkeyfitness.com",
+      "name": "Vishal Lodhi",
+      "email": "vishallodhi@lowkeysupport",
       "role": "Founder & Head Coach",
-      "passwordHash": "06193cc3ac93f78daa7d3c01c78add9a:d4fa75755190c12e5f0e0129d39ea2bf56e684a506a60969fedbd4d7bd9ca63cb69ea5878ad927d99807fb22e97dc013954c05b340b0b4cd3f922e9931879de4"
+      "passwordHash": "588fe6576e9f026deea092acb71342e4:9b16ace2c99e50335f684598f3426db8b162bada78c4d39402cd1a840abbf05ac93eaf30375095512bee059c46bfb617a3a24c345af646641431a7e797e9cdf2"
     }
   ],
   "plans": [
