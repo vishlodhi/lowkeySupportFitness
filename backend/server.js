@@ -6,12 +6,11 @@ import { handleApiRequest } from './routes/apiRouter.js';
 const server = http.createServer(handleApiRequest);
 
 ensureDb()
-  .then(() => {
+  .catch((err) => {
+    console.warn('Database initialization warning:', err.message);
+  })
+  .finally(() => {
     server.listen(ENV.PORT, () => {
       console.log(`LowKey Support Fitness API listening on http://localhost:${ENV.PORT}`);
     });
-  })
-  .catch((err) => {
-    console.error('Database initialization failed:', err.message);
-    process.exit(1);
   });

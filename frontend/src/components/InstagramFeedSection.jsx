@@ -9,9 +9,9 @@ function formatPostDate(iso) {
   });
 }
 
-function getMediaLabel(type) {
-  if (type === 'VIDEO') return 'Reel / Video';
-  if (type === 'CAROUSEL_ALBUM') return 'Carousel';
+function getMediaLabel(post) {
+  if (post.mediaProductType === 'REELS' || post.mediaType === 'VIDEO') return 'Reel / Video';
+  if (post.mediaType === 'CAROUSEL_ALBUM') return 'Carousel';
   return 'Post';
 }
 
@@ -95,7 +95,15 @@ export function InstagramFeedSection({ feed, loading, onRefresh }) {
                 className="card ig-post-card"
               >
                 <div className="ig-media-wrap">
-                  {post.displayUrl ? (
+                  {post.mediaType === 'VIDEO' && post.mediaUrl && !post.thumbnailUrl ? (
+                    <video
+                      src={post.mediaUrl}
+                      className="ig-media-img"
+                      muted
+                      playsInline
+                      preload="metadata"
+                    />
+                  ) : post.displayUrl ? (
                     <img
                       src={post.displayUrl}
                       alt={post.caption || `Instagram post by @${profile.username}`}
@@ -106,7 +114,7 @@ export function InstagramFeedSection({ feed, loading, onRefresh }) {
                   ) : (
                     <div className="coach-photo-fallback">IG</div>
                   )}
-                  <span className="badge ig-media-badge">{getMediaLabel(post.mediaType)}</span>
+                  <span className="badge ig-media-badge">{getMediaLabel(post)}</span>
                 </div>
 
                 <div className="card-meta-row">

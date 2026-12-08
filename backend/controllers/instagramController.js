@@ -6,16 +6,18 @@ let cachedFeed = null;
 let cachedAt = 0;
 
 function normalizeMediaItem(item) {
-  const isVideo = item.media_type === 'VIDEO';
+  const isVideo = item.media_type === 'VIDEO' || item.media_product_type === 'REELS';
   return {
     id: item.id,
     caption: item.caption || '',
     mediaType: item.media_type || 'IMAGE',
+    mediaProductType: item.media_product_type || 'FEED',
     mediaUrl: item.media_url || '',
     thumbnailUrl: item.thumbnail_url || '',
-    displayUrl: isVideo ? item.thumbnail_url || item.media_url || '' : item.media_url || '',
+    displayUrl: item.media_type === 'VIDEO' ? item.thumbnail_url || item.media_url || '' : item.media_url || '',
     permalink: item.permalink || `https://www.instagram.com/${ENV.META_IG_USERNAME}/`,
     timestamp: item.timestamp || null,
+    isReel: item.media_product_type === 'REELS' || isVideo,
   };
 }
 
@@ -61,7 +63,7 @@ export async function getInstagramFeed(_req, res, url) {
   const baseUrl = `https://graph.facebook.com/${ENV.META_GRAPH_VERSION}/${ENV.META_IG_ACCOUNT_ID}`;
   const tokenParam = encodeURIComponent(ENV.META_IG_ACCESS_TOKEN);
   const profileUrl = `${baseUrl}?fields=id,username,name,profile_picture_url,followers_count,media_count&access_token=${tokenParam}`;
-  const mediaUrl = `${baseUrl}/media?fields=id,caption,media_type,media_url,thumbnail_url,permalink,timestamp&limit=12&access_token=${tokenParam}`;
+  const mediaUrl = `${baseUrl}/media?fields=id,caption,media_type,media_product_type,media_url,thumbnail_url,permalink,timestamp&limit=12&access_token=${tokenParam}`;
 
   try {
     const [profileRes, mediaRes] = await Promise.all([fetch(profileUrl), fetch(mediaUrl)]);
