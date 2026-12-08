@@ -4,6 +4,7 @@ import { BrandGallerySection } from './components/BrandGallerySection';
 import { ContactSection } from './components/ContactSection';
 import { Footer } from './components/Footer';
 import { Hero } from './components/Hero';
+import { InstagramFeedSection } from './components/InstagramFeedSection';
 import { MacroCalculator } from './components/MacroCalculator';
 import { MembershipSection } from './components/MembershipSection';
 import { Navbar } from './components/Navbar';
@@ -18,7 +19,28 @@ const API_BASE = (import.meta.env.VITE_API_URL || '').trim().replace(/\/+$/, '')
 
 function App() {
   const [overview, setOverview] = useState(FALLBACK_OVERVIEW);
+  const [igFeed, setIgFeed] = useState(null);
+  const [igLoading, setIgLoading] = useState(true);
   const [modalContext, setModalContext] = useState(null);
+
+  async function requestInstagramFeed(forceRefresh = false) {
+    const query = forceRefresh ? '?limit=6&refresh=1' : '?limit=6';
+    const res = await fetch(`${API_BASE}/api/instagram${query}`);
+    if (!res.ok) return null;
+    return res.json();
+  }
+
+  async function refreshInstagramFeed() {
+    setIgLoading(true);
+    try {
+      const data = await requestInstagramFeed(true);
+      if (data) setIgFeed(data);
+    } catch {
+      // Fallback Instagram profile card remains visible if API is offline
+    } finally {
+      setIgLoading(false);
+    }
+  }
 
   useEffect(() => {
     let active = true;
@@ -41,7 +63,18 @@ function App() {
         // Fallback overview remains active if API is offline
       }
     }
+    async function loadInstagram() {
+      try {
+        const data = await requestInstagramFeed(false);
+        if (active && data) setIgFeed(data);
+      } catch {
+        // Fallback Instagram profile card remains visible if API is offline
+      } finally {
+        if (active) setIgLoading(false);
+      }
+    }
     loadOverview();
+    loadInstagram();
     return () => {
       active = false;
     };
@@ -73,6 +106,11 @@ function App() {
         <TransformationsSection
           transformations={overview.transformations}
           onOpenTrial={(interest) => setModalContext({ interest })}
+        />
+        <InstagramFeedSection
+          feed={igFeed}
+          loading={igLoading}
+          onRefresh={refreshInstagramFeed}
         />
         <BrandGallerySection />
         <TestimonialsAndFaq />

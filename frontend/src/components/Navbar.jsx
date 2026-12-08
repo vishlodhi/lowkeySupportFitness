@@ -18,6 +18,7 @@ export function Navbar({ gymName, onOpenTrial }) {
           <a href="#plans">Memberships</a>
           <a href="#coaches">Coaches</a>
           <a href="#transformations">Transformations</a>
+          <a href="#instagram">Instagram</a>
           <a href="#contact">Visit</a>
         </nav>
 

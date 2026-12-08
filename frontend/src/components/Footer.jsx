@@ -11,6 +11,9 @@ export function Footer({ gymInfo }) {
           <a href="#programs">Programs</a>
           <a href="#plans">Memberships</a>
           <a href="#coaches">Coaches</a>
+          <a href="https://www.instagram.com/lowkeysupportfitness/" target="_blank" rel="noreferrer">
+            Instagram ↗
+          </a>
           <a href={ADMIN_URL} target="_blank" rel="noreferrer" style={{ color: 'var(--accent)', fontWeight: 600 }}>
             Admin Portal ↗
           </a>

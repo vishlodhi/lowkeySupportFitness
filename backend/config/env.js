@@ -30,4 +30,8 @@ export const ENV = {
   JWT_SECRET: process.env.JWT_SECRET || 'lowkey-support-fitness-dev-secret-2026',
   MONGODB_URI: process.env.MONGODB_URI || '',
   MONGODB_DB: process.env.MONGODB_DB || 'lowkey_fitness',
+  META_IG_ACCESS_TOKEN: process.env.META_IG_ACCESS_TOKEN || '',
+  META_IG_ACCOUNT_ID: process.env.META_IG_ACCOUNT_ID || '17841427429145147',
+  META_IG_USERNAME: process.env.META_IG_USERNAME || 'lowkeysupportfitness',
+  META_GRAPH_VERSION: process.env.META_GRAPH_VERSION || 'v21.0',
 };

@@ -86,6 +86,19 @@ export function ContactSection({ gymInfo, apiBase }) {
                 {gymInfo.phone} • {gymInfo.email}
               </div>
             </div>
+            <div className="info-item">
+              <span>Instagram &amp; Meta</span>
+              <div>
+                <a
+                  href="https://www.instagram.com/lowkeysupportfitness/"
+                  target="_blank"
+                  rel="noreferrer"
+                  style={{ color: 'var(--accent)', fontWeight: 600 }}
+                >
+                  @lowkeysupportfitness ↗
+                </a>
+              </div>
+            </div>
           </div>
         </div>
 

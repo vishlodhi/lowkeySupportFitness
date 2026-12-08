@@ -27,6 +27,7 @@ import {
   getOverview,
   updateGymInfo,
 } from '../controllers/overviewController.js';
+import { getInstagramFeed } from '../controllers/instagramController.js';
 import { sendJson } from '../middleware/http.js';
 import { matchPath } from '../utils/pathMatch.js';
 
@@ -44,6 +45,7 @@ export async function handleApiRequest(req, res) {
     if (req.method === 'GET' && pathname === '/api/health') return await getHealth(req, res);
     if (req.method === 'GET' && pathname === '/api/overview') return await getOverview(req, res);
     if (req.method === 'GET' && pathname === '/api/dashboard') return await getDashboard(req, res);
+    if (req.method === 'GET' && pathname === '/api/instagram') return await getInstagramFeed(req, res, url);
     if (req.method === 'PUT' && pathname === '/api/gym-info') return await updateGymInfo(req, res);
 
     // Auth
