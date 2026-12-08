@@ -73,6 +73,7 @@ textarea {
 .section {
   padding: 5.5rem 0;
   border-top: 1px solid var(--border);
+  scroll-margin-top: 84px;
 }
 
 .section:nth-of-type(even) {
