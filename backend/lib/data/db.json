@@ -108,7 +108,7 @@
       "level": "All Levels",
       "duration": "55 min",
       "schedule": "Mon–Fri • 7:30 AM & 8:00 PM",
-      "coach": "Pooja Singh",
+      "coach": "Vishal Lodhi",
       "capacity": 18,
       "enrolled": 15,
       "summary": "High-accountability resistance circuits paired with realistic high-protein Indian meal prep."
@@ -141,15 +141,6 @@
       "certifications": "SFG I, FRCms Mobility Specialist • Lucknow",
       "bio": "Helps desk-bound lifters at our Alambagh studio unlock stiffness, fix posture, and move powerfully.",
       "photo": "/images/coach-ashish.jpg"
-    },
-    {
-      "id": "tr_4",
-      "name": "Pooja Singh",
-      "specialty": "Body Recomposition & Nutrition",
-      "experience": "8 yrs",
-      "certifications": "NASM CPT, Sports Nutritionist • Lucknow",
-      "bio": "Specializes in sustainable fat loss with practical home-cooked Indian nutrition plans.",
-      "photo": ""
     }
   ],
   "members": [
