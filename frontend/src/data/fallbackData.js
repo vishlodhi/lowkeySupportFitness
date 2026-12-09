@@ -12,8 +12,8 @@ export const FALLBACK_OVERVIEW = {
       id: 'plan_foundation',
       name: 'Foundation',
       badge: 'Start Strong',
-      monthlyPrice: 2499,
-      annualPrice: 21999,
+      monthlyPrice: 1000,
+      annualPrice: 9000,
       description: 'Full access to calibrated strength floor, conditioning turf, and locker lounges.',
       features: [
         'Unlimited gym floor & turf access (5:30 AM – 10:30 PM)',
@@ -27,8 +27,8 @@ export const FALLBACK_OVERVIEW = {
       id: 'plan_support_pro',
       name: 'Support Pro',
       badge: 'Most Popular',
-      monthlyPrice: 4499,
-      annualPrice: 39999,
+      monthlyPrice: 1500,
+      annualPrice: 13500,
       description: 'Structured progressive overload coaching, unlimited classes, and bi-weekly check-ins.',
       features: [
         'Everything in Foundation',
@@ -43,8 +43,8 @@ export const FALLBACK_OVERVIEW = {
       id: 'plan_elite',
       name: '1-on-1 Elite',
       badge: 'Total Transformation',
-      monthlyPrice: 9999,
-      annualPrice: 89999,
+      monthlyPrice: 2000,
+      annualPrice: 18000,
       description: 'Dedicated personal coach, tailored macro plan, and private recovery programming.',
       features: [
         '12 private 1-on-1 coaching sessions / month',
